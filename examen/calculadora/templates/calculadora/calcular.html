@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora IMC</title>
+</head>
+<body>
+    <h1>Calculadora de IMC</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Peso (kg):</label>
+        <input type="text" name="peso"><br><br>
+
+        <label>Altura (m):</label>
+        <input type="text" name="altura"><br><br>
+
+        <button type="submit">Calcular</button>
+        <a href="/" style="margin-left:10px;">
+    <button type="button">Limpiar</button>
+</a>
+
+    </form>
+
+    {% if imc %}
+        <h2>IMC: {{ imc }}</h2>
+        <h3>Categoría: {{ categoria }}</h3>
+    {% endif %}
+
+    {% if error %}
+        <h3 style="color:red;">{{ error }}</h3>
+    {% endif %}
+</body>
+</html>
